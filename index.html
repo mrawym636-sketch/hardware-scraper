@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ CYBERBENCH // Hardware Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   ✦ ROOT VARIABLES
+   ============================================ */
+:root {
+  --bg-primary: #05050a;
+  --bg-secondary: #0a0a18;
+  --bg-card: rgba(15, 15, 35, 0.5);
+  --border-glow: rgba(0, 212, 255, 0.06);
+  --border-glow-strong: rgba(0, 212, 255, 0.15);
+  --text-primary: #e8eeff;
+  --text-secondary: #8899bb;
+  --text-muted: #334466;
+  --accent-cyan: #00d4ff;
+  --accent-purple: #7b61ff;
+  --accent-pink: #ff6b9d;
+  --accent-gold: #ffd700;
+  --accent-green: #00ff88;
+  --accent-orange: #ff6b35;
+  --radius: 12px;
+  --shadow-glow: 0 0 60px rgba(0, 212, 255, 0.03);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ============================================
+   ✦ ANIMATED BACKGROUND
+   ============================================ */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.2;
+  animation: orbFloat 30s ease-in-out infinite;
+}
+
+.bg-orb:nth-child(1) {
+  width: 700px;
+  height: 700px;
+  background: var(--accent-cyan);
+  top: -20%;
+  left: -20%;
+  animation-delay: 0s;
+}
+
+.bg-orb:nth-child(2) {
+  width: 600px;
+  height: 600px;
+  background: var(--accent-purple);
+  bottom: -20%;
+  right: -20%;
+  animation-delay: -10s;
+}
+
+.bg-orb:nth-child(3) {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-pink);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -20s;
+}
+
+.bg-orb:nth-child(4) {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-gold);
+  top: 15%;
+  right: 5%;
+  animation-delay: -30s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(100px, -60px) scale(1.2); }
+  50% { transform: translate(-50px, 80px) scale(0.8); }
+  75% { transform: translate(60px, -40px) scale(1.1); }
+}
+
+/* ============================================
+   ✦ GRID OVERLAY
+   ============================================ */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(100, 200, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 200, 255, 0.012) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.bg-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, var(--bg-primary) 100%);
+}
+
+/* ============================================
+   ✦ TOPBAR - GLASSMORPHISM
+   ============================================ */
+.topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border-glow);
+  background: rgba(5, 5, 10, 0.6);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ===== 🚀 NEW LOGO ===== */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.logo-icon {
+  font-size: 32px;
+  animation: pulseGlow 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.2));
+}
+
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.2)); }
+  50% { filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.5)); }
+}
+
+.logo-text {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink), var(--accent-gold));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 6s ease-in-out infinite;
+  text-shadow: none;
+}
+
+@keyframes gradientMove {
+  0%, 100% { background-position: 0% 50%; }
+  33% { background-position: 50% 50%; }
+  66% { background-position: 100% 50%; }
+}
+
+.logo-badge {
+  font-size: 10px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 400;
+  letter-spacing: 4px;
+  color: var(--accent-cyan);
+  -webkit-text-fill-color: var(--accent-cyan);
+  opacity: 0.6;
+  padding: 2px 10px;
+  border: 1px solid var(--border-glow-strong);
+  border-radius: 20px;
+  background: rgba(0, 212, 255, 0.03);
+  text-transform: uppercase;
+}
+
+.logo-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  -webkit-text-fill-color: var(--text-secondary);
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.status {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  padding: 6px 16px;
+  border: 1px solid var(--border-glow);
+  border-radius: 20px;
+  transition: all 0.4s;
+  text-transform: uppercase;
+}
+
+.status.active {
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.05);
+}
+
+.status.scanning {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.05);
+  animation: blinkGold 0.6s ease-in-out infinite;
+}
+
+@keyframes blinkGold {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.flag-badge {
+  display: flex;
+  gap: 6px;
+  font-size: 18px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-glow);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.02);
+}
+
+/* ============================================
+   ✦ MAIN
+   ============================================ */
+.main {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 24px 50px;
+}
+
+/* ============================================
+   ✦ PANELS
+   ============================================ */
+.panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-glow);
+  transition: all 0.3s;
+}
+
+.panel:hover {
+  border-color: var(--border-glow-strong);
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink), var(--accent-gold));
+  background-size: 300% 100%;
+  animation: gradientMove 4s ease-in-out infinite;
+}
+
+.panel-label {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--accent-cyan);
+  opacity: 0.5;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   ✦ SITES GRID
+   ============================================ */
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.site-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(255,255,255,0.015);
+  border: 1px solid var(--border-glow);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.site-btn:hover {
+  background: rgba(255,255,255,0.03);
+  transform: translateY(-2px);
+  border-color: var(--border-glow-strong);
+}
+
+.site-btn.active {
+  border-color: var(--accent-cyan);
+  color: var(--text-primary);
+  background: rgba(0, 212, 255, 0.04);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.02);
+}
+
+.site-btn .flag { font-size: 16px; }
+.site-btn .name { font-size: 11px; font-weight: 600; }
+
+/* ============================================
+   ✦ SEARCH ROW
+   ============================================ */
+.search-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border-glow);
+  border-radius: 10px;
+  padding: 0 18px;
+  min-width: 200px;
+  transition: all 0.3s;
+}
+
+.input-wrap:focus-within {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.03);
+}
+
+.input-wrap .icon {
+  color: var(--text-muted);
+  font-size: 16px;
+  opacity: 0.5;
+}
+
+.input-wrap input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 15px;
+  padding: 14px 0;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 400;
+}
+
+.input-wrap input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.4;
+}
+
+.limit-select {
+  padding: 0 16px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border-glow);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  height: 50px;
+}
+
+.run-btn {
+  padding: 0 32px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  border: none;
+  border-radius: 10px;
+  color: #05050a;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+  height: 50px;
+  text-transform: uppercase;
+}
+
+.run-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 50px rgba(0, 212, 255, 0.15);
+}
+
+.run-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================
+   ✦ RESULTS PANEL
+   ============================================ */
+.results-panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-glow);
+}
+
+.results-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink), var(--accent-gold));
+  background-size: 300% 100%;
+  animation: gradientMove 4s ease-in-out infinite;
+}
+
+.scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scanline.active {
+  opacity: 0.9;
+  animation: sweepLine 1s ease-in-out infinite;
+}
+
+@keyframes sweepLine {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.results-header .label {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--accent-cyan);
+  opacity: 0.5;
+  text-transform: uppercase;
+}
+
+.export-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.export-btn {
+  padding: 5px 14px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border-glow);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.export-btn:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.03);
+}
+
+/* ============================================
+   ✦ EMPTY STATE
+   ============================================ */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+
+.empty-state .icon {
+  font-size: 64px;
+  opacity: 0.2;
+  margin-bottom: 16px;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.empty-state .title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.empty-state .sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   ✦ SITE GROUP
+   ============================================ */
+.site-group {
+  margin-bottom: 28px;
+}
+
+.site-group:last-child { margin-bottom: 0; }
+
+.site-group-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  background: rgba(255,255,255,0.01);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent-cyan);
+}
+
+.site-group-header .flag { font-size: 24px; }
+.site-group-header .name {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.site-group-header .count {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-left: auto;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.site-group-error {
+  color: #ff4757;
+  font-size: 12px;
+  font-family: 'Rajdhani', sans-serif;
+  padding: 10px 16px;
+  background: rgba(255, 71, 87, 0.04);
+  border-radius: 6px;
+  border-left: 3px solid #ff4757;
+  margin-bottom: 12px;
+}
+
+/* ============================================
+   ✦ PRODUCTS GRID
+   ============================================ */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glow);
+  border-radius: 10px;
+  padding: 14px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.02), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.product-card:hover::before {
+  opacity: 1;
+}
+
+.product-card:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 16px 60px rgba(0, 0, 0, 0.5);
+}
+
+.product-card:hover .product-title {
+  color: var(--accent-cyan);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: rgba(255,255,255,0.01);
+  border-radius: 6px;
+}
+
+.product-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 10px 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.3s;
+}
+
+.product-price {
+  font-family: 'Orbitron', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-green);
+  margin-top: auto;
+}
+
+.product-source {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   ✦ LOADING
+   ============================================ */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.loading .spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border-glow);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading p {
+  margin-top: 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 300;
+}
+
+/* ============================================
+   ✦ FOOTER
+   ============================================ */
+.footer {
+  margin-top: 30px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-glow);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 1px;
+}
+
+.footer .brand-footer {
+  color: var(--accent-cyan);
+  opacity: 0.5;
+}
+
+.footer .dim { opacity: 0.3; }
+
+/* ============================================
+   ✦ RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .logo-text { font-size: 20px; }
+  .logo-badge { font-size: 8px; padding: 1px 8px; }
+  .sites-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+  .site-btn { padding: 6px 10px; font-size: 10px; }
+  .search-row { flex-direction: column; }
+  .products-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .panel { padding: 16px; }
+  .results-panel { padding: 16px; }
+  .brand-sub { font-size: 10px; }
+}
+
+@media (max-width: 480px) {
+  .logo-text { font-size: 16px; letter-spacing: 1px; }
+  .logo-icon { font-size: 24px; }
+  .logo-badge { display: none; }
+  .flag-badge { font-size: 14px; padding: 2px 8px; }
+  .products-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     ✦ ANIMATED BACKGROUND
+     ============================================ -->
+<div class="bg-canvas">
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+</div>
+<div class="bg-grid"></div>
+
+<!-- ============================================
+     ✦ TOPBAR - NEW LOGO
+     ============================================ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="logo-container">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">CYBERBENCH</span>
+      <span class="logo-badge">v3.0</span>
+    </div>
+    <span class="logo-sub">/ hardware intelligence</span>
+  </div>
+  <div class="topbar-right">
+    <span class="flag-badge">
+      <span>🇺🇸</span><span>🇪🇺</span><span>🇲🇦</span><span>🇨🇳</span>
+    </span>
+    <span class="status" id="status">⚡ STANDBY</span>
+  </div>
+</header>
+
+<!-- ============================================
+     ✦ MAIN
+     ============================================ -->
+<main class="main">
+
+  <!-- ===== Search Panel ===== -->
+  <section class="panel">
+    <div class="panel-label">✦ 01 — TARGET</div>
+
+    <div class="sites-grid" id="siteToggle">
+      {% for key, cfg in sites.items() %}
+      <button class="site-btn active" data-site="{{ key }}">
+        <span class="flag">{{ cfg.flag|default('🌐') }}</span>
+        <span class="name">{{ cfg.label }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <form id="searchForm" class="search-row">
+      <div class="input-wrap">
+        <span class="icon">🔍</span>
+        <input type="text" id="queryInput" placeholder="Search hardware... RTX 4070, i9, SSD..." autocomplete="off">
+      </div>
+      <select class="limit-select" id="limitSelect">
+        <option value="6">6</option>
+        <option value="12" selected>12</option>
+        <option value="24">24</option>
+        <option value="48">48</option>
+      </select>
+      <button type="submit" class="run-btn" id="runBtn">✦ SEARCH</button>
+    </form>
+  </section>
+
+  <!-- ===== Results Panel ===== -->
+  <section class="results-panel" id="resultsPanel">
+    <div class="scanline" id="scanline"></div>
+
+    <div class="results-header">
+      <span class="label">✦ 02 — READOUT</span>
+      <div class="export-btns" id="exportBtns" hidden>
+        <button class="export-btn" id="exportCsv">📥 CSV</button>
+        <button class="export-btn" id="exportExcel">📊 XLSX</button>
+        <button class="export-btn" id="exportJson">📋 JSON</button>
+      </div>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <div class="icon">◌</div>
+      <div class="title">Awaiting your command</div>
+      <div class="sub">Enter a product to begin the hunt</div>
+    </div>
+
+    <div id="errorState" class="site-group-error" style="display:none;"></div>
+
+    <div id="resultsContainer"></div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <span><span class="brand-footer">⚡ CYBERBENCH</span> v3.0</span>
+    <span class="dim">✦ intelligence driven</span>
+  </footer>
+
+</main>
+
+<!-- ============================================
+     ✦ JAVASCRIPT
+     ============================================ -->
+<script>
+// ============================================
+// ✦ CONFIG
+// ============================================
+const siteToggle = document.getElementById('siteToggle');
+const searchForm = document.getElementById('searchForm');
+const queryInput = document.getElementById('queryInput');
+const limitSelect = document.getElementById('limitSelect');
+const resultsContainer = document.getElementById('resultsContainer');
+const emptyState = document.getElementById('emptyState');
+const errorState = document.getElementById('errorState');
+const scanline = document.getElementById('scanline');
+const status = document.getElementById('status');
+const exportBtns = document.getElementById('exportBtns');
+const runBtn = document.getElementById('runBtn');
+
+let activeSites = new Set(
+  [...siteToggle.querySelectorAll('.site-btn.active')].map(b => b.dataset.site)
+);
+let lastResults = [];
+
+// ============================================
+// ✦ SITE TOGGLE
+// ============================================
+siteToggle.addEventListener('click', (e) => {
+  const btn = e.target.closest('.site-btn');
+  if (!btn) return;
+  const site = btn.dataset.site;
+
+  if (activeSites.has(site)) {
+    if (activeSites.size === 1) {
+      btn.classList.add('active');
+      return;
+    }
+    activeSites.delete(site);
+    btn.classList.remove('active');
+  } else {
+    activeSites.add(site);
+    btn.classList.add('active');
+  }
+});
+
+// ============================================
+// ✦ STATUS
+// ============================================
+function setStatus(text, type = '') {
+  status.textContent = text;
+  status.className = 'status' + (type ? ' ' + type : '');
+}
+
+function setScanning(isScanning) {
+  scanline.classList.toggle('active', isScanning);
+  runBtn.disabled = isScanning;
+  runBtn.textContent = isScanning ? '⟳ SEARCHING' : '✦ SEARCH';
+}
+
+// ============================================
+// ✦ HELPERS
+// ============================================
+function siteLabel(key) {
+  const btn = siteToggle.querySelector(`.site-btn[data-site="${key}"] .name`);
+  return btn ? btn.textContent.trim() : key;
+}
+
+function siteFlag(key) {
+  const btn = siteToggle.querySelector(`.site-btn[data-site="${key}"] .flag`);
+  return btn ? btn.textContent : '🌐';
+}
+
+// ============================================
+// ✦ BUILD CARD
+// ============================================
+function buildProductCard(product) {
+  const card = document.createElement('a');
+  card.className = 'product-card';
+  card.href = product.link || '#';
+  card.target = '_blank';
+  card.rel = 'noopener noreferrer';
+
+  const img = document.createElement('img');
+  img.className = 'product-image';
+  img.loading = 'lazy';
+  img.src = product.image || '';
+  img.alt = product.title || 'product';
+  img.onerror = () => img.style.display = 'none';
+
+  const title = document.createElement('div');
+  title.className = 'product-title';
+  title.textContent = product.title || 'No title';
+
+  const price = document.createElement('div');
+  price.className = 'product-price';
+  price.textContent = product.price || 'N/A';
+
+  const source = document.createElement('div');
+  source.className = 'product-source';
+  source.textContent = product.flag || product.source || '';
+
+  card.appendChild(img);
+  card.appendChild(title);
+  card.appendChild(price);
+  card.appendChild(source);
+  return card;
+}
+
+// ============================================
+// ✦ RENDER RESULTS
+// ============================================
+function renderResults(data) {
+  resultsContainer.innerHTML = '';
+
+  if (!data.results || data.results.length === 0) {
+    emptyState.style.display = 'block';
+    exportBtns.hidden = true;
+    return;
+  }
+
+  emptyState.style.display = 'none';
+  exportBtns.hidden = false;
+
+  const fragment = document.createDocumentFragment();
+
+  data.sites.forEach(siteKey => {
+    const items = data.by_site[siteKey] || [];
+    if (items.length === 0) return;
+
+    const group = document.createElement('div');
+    group.className = 'site-group';
+
+    const header = document.createElement('div');
+    header.className = 'site-group-header';
+    header.innerHTML = `
+      <span class="flag">${siteFlag(siteKey)}</span>
+      <span class="name">${siteLabel(siteKey)}</span>
+      <span class="count">✦ ${items.length} found</span>
+    `;
+    group.appendChild(header);
+
+    if (data.errors && data.errors[siteKey]) {
+      const err = document.createElement('div');
+      err.className = 'site-group-error';
+      err.textContent = '⚠ ' + data.errors[siteKey];
+      group.appendChild(err);
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'products-grid';
+    items.forEach(item => grid.appendChild(buildProductCard(item)));
+    group.appendChild(grid);
+
+    fragment.appendChild(group);
+  });
+
+  resultsContainer.appendChild(fragment);
+}
+
+// ============================================
+// ✦ EXPORT
+// ============================================
+async function triggerExport(format) {
+  if (lastResults.length === 0) {
+    alert('No results to export.');
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/export/${format}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ results: lastResults })
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error || 'Export failed');
+    }
+
+    const blob = await res.blob();
+    const disposition = res.headers.get('Content-Disposition') || '';
+    const match = disposition.match(/filename=([^;]+)/);
+    const ext = format === 'excel' ? 'xlsx' : format;
+    const filename = match ? match[1].trim() : `hardware_${Date.now()}.${ext}`;
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    alert('Export error: ' + err.message);
+  }
+}
+
+document.getElementById('exportCsv').addEventListener('click', () => triggerExport('csv'));
+document.getElementById('exportExcel').addEventListener('click', () => triggerExport('excel'));
+document.getElementById('exportJson').addEventListener('click', () => triggerExport('json'));
+
+// ============================================
+// ✦ SEARCH
+// ============================================
+searchForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const query = queryInput.value.trim();
+  if (!query) {
+    alert('Please enter a search term.');
+    return;
+  }
+
+  if (activeSites.size === 0) {
+    alert('Please select at least one store.');
+    return;
+  }
+
+  errorState.style.display = 'none';
+  resultsContainer.innerHTML = '';
+  emptyState.style.display = 'none';
+  exportBtns.hidden = true;
+  setScanning(true);
+  setStatus('⟳ SEARCHING', 'scanning');
+
+  try {
+    const params = new URLSearchParams({
+      q: query,
+      sites: Array.from(activeSites).join(','),
+      limit: limitSelect.value
+    });
+
+    const res = await fetch(`/api/search?${params}`);
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || 'Search failed');
+    }
+
+    lastResults = data.results || [];
+    setStatus(`✦ ${data.count || 0} FOUND`, 'active');
+    renderResults(data);
+  } catch (err) {
+    setStatus('✦ ERROR');
+    errorState.style.display = 'block';
+    errorState.textContent = '⚠ ' + err.message;
+    emptyState.style.display = 'none';
+  } finally {
+    setScanning(false);
+  }
+});
+
+// ============================================
+// ✦ ENTER KEY
+// ============================================
+queryInput.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') {
+    searchForm.dispatchEvent(new Event('submit'));
+  }
+});
+</script>
+</body>
+</html>
